@@ -1,0 +1,143 @@
+Parkinson's Multiclass Random Forest Training Report
+==========================================================
+Generated: 2026-07-05T13:55:43
+
+Model
+-----
+Estimator: sklearn.ensemble.RandomForestClassifier
+Trees: 500
+Class weighting: balanced_subsample
+OOB scoring: enabled
+Feature space: 2056 inputs
+Features: 2048 Morgan fingerprint bits + 8 ADMET descriptors
+Benchmark anchors: 5 molecules repeated 1x in validation folds and final runtime fit
+Saved runtime artifact: refit on all eligible molecules after validation
+
+Dataset
+-------
+Total deduplicated/capped molecules: 1826
+
+ target_id target_name  rows
+         1       MAO-B   500
+         2   Alpha-Syn    96
+         3        AChE   500
+         4        GBA1    62
+         5       LRRK2   244
+         6      GLP-1R    74
+         7       NLRP3     9
+         8         A2A   248
+         9        COMT    93
+
+Validation Summary
+------------------
+Random holdout accuracy: 0.9508
+Random holdout balanced accuracy: 0.8933
+Random holdout macro F1: 0.9202
+Scaffold holdout accuracy: 0.8962
+Scaffold holdout balanced accuracy: 0.7863
+Scaffold holdout macro F1: 0.8023
+Final runtime fit rows: 1826
+Final runtime fit rows with anchor repeats: 1831
+Final runtime OOB score: 0.9558
+
+Random Stratified Holdout
+-------------------------
+Rows: train=1460 test=366 fit_rows_with_anchor_repeats=1465
+Accuracy: 0.9508
+Balanced accuracy: 0.8933
+Macro F1: 0.9202
+Top-3 accuracy: 0.9891
+OOB score from split fit: 0.9502
+
+              precision    recall  f1-score   support
+
+       MAO-B       0.93      0.96      0.95       100
+   Alpha-Syn       1.00      0.74      0.85        19
+        AChE       0.92      0.95      0.94       100
+        GBA1       0.92      1.00      0.96        12
+       LRRK2       0.96      0.98      0.97        49
+      GLP-1R       1.00      0.93      0.97        15
+       NLRP3       1.00      0.50      0.67         2
+         A2A       1.00      0.98      0.99        50
+        COMT       1.00      1.00      1.00        19
+
+    accuracy                           0.95       366
+   macro avg       0.97      0.89      0.92       366
+weighted avg       0.95      0.95      0.95       366
+
+
+Confusion matrix labels: 1:MAO-B, 2:Alpha-Syn, 3:AChE, 4:GBA1, 5:LRRK2, 6:GLP-1R, 7:NLRP3, 8:A2A, 9:COMT
+[[96, 0, 4, 0, 0, 0, 0, 0, 0], [1, 14, 3, 0, 1, 0, 0, 0, 0], [5, 0, 95, 0, 0, 0, 0, 0, 0], [0, 0, 0, 12, 0, 0, 0, 0, 0], [1, 0, 0, 0, 48, 0, 0, 0, 0], [0, 0, 0, 1, 0, 14, 0, 0, 0], [0, 0, 1, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 49, 0], [0, 0, 0, 0, 0, 0, 0, 0, 19]]
+
+Per-Class Scaffold Holdout
+--------------------------
+Rows: train=1460 test=366 fit_rows_with_anchor_repeats=1465
+Accuracy: 0.8962
+Balanced accuracy: 0.7863
+Macro F1: 0.8023
+Top-3 accuracy: 0.9809
+OOB score from split fit: 0.9631
+
+              precision    recall  f1-score   support
+
+       MAO-B       0.90      0.88      0.89       100
+   Alpha-Syn       1.00      0.74      0.85        19
+        AChE       0.84      0.92      0.88       100
+        GBA1       0.91      0.83      0.87        12
+       LRRK2       0.88      0.92      0.90        49
+      GLP-1R       0.93      0.93      0.93        15
+       NLRP3       0.00      0.00      0.00         2
+         A2A       0.96      0.96      0.96        50
+        COMT       1.00      0.89      0.94        19
+
+    accuracy                           0.90       366
+   macro avg       0.82      0.79      0.80       366
+weighted avg       0.90      0.90      0.89       366
+
+
+Confusion matrix labels: 1:MAO-B, 2:Alpha-Syn, 3:AChE, 4:GBA1, 5:LRRK2, 6:GLP-1R, 7:NLRP3, 8:A2A, 9:COMT
+[[88, 0, 11, 0, 1, 0, 0, 0, 0], [1, 14, 3, 0, 1, 0, 0, 0, 0], [6, 0, 92, 0, 1, 0, 0, 1, 0], [0, 0, 0, 10, 1, 1, 0, 0, 0], [2, 0, 1, 0, 45, 0, 0, 1, 0], [0, 0, 0, 1, 0, 14, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 2, 0, 0, 48, 0], [1, 0, 1, 0, 0, 0, 0, 0, 17]]
+
+Benchmark Anchor Check
+----------------------
+PASS Safinamide: expected MAO-B, predicted MAO-B (94.8%)
+PASS Rasagiline/P2B001: expected MAO-B, predicted MAO-B (94.8%)
+PASS Selegiline: expected MAO-B, predicted MAO-B (98.8%)
+PASS Rivastigmine: expected AChE, predicted AChE (78.4%)
+PASS Sanguinine: expected AChE, predicted AChE (79.6%)
+
+Known Drawbacks / Remaining Limitations
+---------------------------------------
+- This is a target-label classifier trained on active or selected molecules. It does not estimate potency and does not distinguish active compounds from inactive non-binders.
+- Random holdout accuracy can be optimistic for close chemical analogues; the scaffold holdout is the stricter estimate for new scaffolds.
+- Random Forest probabilities are tree-vote fractions, not calibrated clinical probabilities. Low-confidence predictions should be treated as exploratory.
+- Cross-target ambiguous molecules are dropped, so true polypharmacology is underrepresented.
+- No external prospective validation set is available in this repository.
+- Rare classes have limited training support (NLRP3=9); predictions for these classes are less reliable.
+- Curated benchmark anchors are included in training, so the anchor check is a fit sanity check, not an independent benchmark.
+
+Source Counts
+-------------
+ target_id target_name                                        source  rows
+         1       MAO-B         data/ml_ready/MAOB_Large_ML_READY.csv   488
+         1       MAO-B      data/ml_ready/MAO_B_BALANCED_DATASET.csv    12
+         2   Alpha-Syn   data/ml_ready/AlphaSyn_Balanced_Dataset.csv     1
+         2   Alpha-Syn              data/raw/alpha_syn_100_drugs.csv    95
+         3        AChE data/ml_ready/AChE_Large_Balanced_Dataset.csv   499
+         3        AChE                   data/raw/ache_100_drugs.csv     1
+         4        GBA1       data/ml_ready/GBA1_Balanced_Dataset.csv    58
+         4        GBA1                   data/raw/gba1_100_drugs.csv     4
+         5       LRRK2      data/ml_ready/LRRK2_Balanced_Dataset.csv   241
+         5       LRRK2                  data/raw/lrrk2_100_drugs.csv     3
+         6      GLP-1R          data/ml_ready/GLP1R_Wide_Dataset.csv    12
+         6      GLP-1R                   data/raw/glp1r_raw_data.csv    62
+         7       NLRP3        data/ml_ready/NLRP3_Rescue_Dataset.csv     5
+         7       NLRP3                  data/raw/nlrp3_100_drugs.csv     4
+         8         A2A        data/ml_ready/A2A_Balanced_Dataset.csv   220
+         8         A2A                    data/raw/a2a_100_drugs.csv    28
+         9        COMT   data/ml_ready/COMT_Balanced_API_Dataset.csv    19
+         9        COMT                    data/raw/COMT_RAW_DATA.csv    74
+
+Notes
+-----
+dropped cross-target ambiguous molecules: 3

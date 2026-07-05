@@ -1,0 +1,16 @@
+🌳 MASSIVE Random Forest Final Results
+======================================
+📚 The AI studied 2177 molecules.
+📝 The AI was tested on 545 unseen molecules.
+
+✅ Final Exam Score: 94.86% Accuracy!
+
+Detailed Report 📊:
+              precision    recall  f1-score   support
+
+           0       0.95      0.95      0.95       280
+           1       0.95      0.95      0.95       265
+
+    accuracy                           0.95       545
+   macro avg       0.95      0.95      0.95       545
+weighted avg       0.95      0.95      0.95       545

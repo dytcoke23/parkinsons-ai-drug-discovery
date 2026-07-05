@@ -1,0 +1,5 @@
+🧪 VIRTUAL SCREENING REPORT: P2B001
+=======================================
+SMILES: C#CCN[C@H]1CCc2ccccc12
+✅ PREDICTION: TARGET (1) 💧 - Highly Effective Inhibitor!
+Confidence: 2.0% Decoy | 98.0% Target

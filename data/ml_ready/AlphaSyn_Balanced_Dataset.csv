@@ -1,0 +1,3 @@
+ChEMBL_ID,SMILES,IC50,Label
+CHEMBL164,O=c1c(O)c(-c2cc(O)c(O)c(O)c2)oc2cc(O)cc(O)c12,13300.0,0
+CHEMBL5286894,COc1ccc(/C=C/C=C2\Oc3ccc(-c4ccc(OC)nc4)cc3C2=O)cc1,1.18,1

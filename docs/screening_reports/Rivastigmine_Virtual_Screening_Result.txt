@@ -1,0 +1,5 @@
+🧪 VIRTUAL SCREENING REPORT: RIVASTIGMINE (AChE Pathway)
+========================================================
+SMILES: CCN(C)C(=O)Oc1cccc(c1)[C@H](C)N(C)C
+❌ PREDICTION: DECOY (0) 🪣 - Weak or Ineffective.
+Confidence: 58.5% Decoy | 41.5% Target

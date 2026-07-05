@@ -1,0 +1,5 @@
+🧪 VIRTUAL SCREENING REPORT: SANGUININE (AChE Pathway)
+=======================================================
+SMILES: CN1CC[C@]23C=C[C@H](O)C[C@H]2Oc4c(O)ccc(c34)C1
+❌ PREDICTION: DECOY (0) 🪣 - Weak or Ineffective.
+Confidence: 90.0% Decoy | 10.0% Target

@@ -1,0 +1,11 @@
+AChE Random Forest Results
+Accuracy: 94.48%
+
+              precision    recall  f1-score   support
+
+           0       0.92      0.97      0.94       402
+           1       0.97      0.92      0.95       431
+
+    accuracy                           0.94       833
+   macro avg       0.95      0.95      0.94       833
+weighted avg       0.95      0.94      0.94       833

@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-07-05T13:55:43",
+  "model_file": "parkinsons_rf_model.pkl",
+  "training_script": "scripts/train_multiclass_model.py",
+  "feature_count": 2056,
+  "fingerprint_size": 2048,
+  "admet_columns": [
+    "MW",
+    "LogP",
+    "H-Donors",
+    "H-Acceptors",
+    "TPSA",
+    "Rotatable Bonds",
+    "BBB Permeable",
+    "GI Absorption"
+  ],
+  "classes": {
+    "1": "MAO-B",
+    "2": "Alpha-Syn",
+    "3": "AChE",
+    "4": "GBA1",
+    "5": "LRRK2",
+    "6": "GLP-1R",
+    "7": "NLRP3",
+    "8": "A2A",
+    "9": "COMT"
+  },
+  "class_counts": {
+    "1": 500,
+    "2": 96,
+    "3": 500,
+    "4": 62,
+    "5": 244,
+    "6": 74,
+    "7": 9,
+    "8": 248,
+    "9": 93
+  },
+  "total_rows": 1826,
+  "holdout_accuracy": 0.9508196721311475,
+  "random_holdout_accuracy": 0.9508196721311475,
+  "random_holdout_balanced_accuracy": 0.8933074750367983,
+  "random_holdout_macro_f1": 0.9202264572379515,
+  "random_holdout_top3_accuracy": 0.9890710382513661,
+  "random_holdout_oob_score": 0.9501706484641638,
+  "scaffold_holdout_accuracy": 0.8961748633879781,
+  "scaffold_holdout_balanced_accuracy": 0.7862903289970959,
+  "scaffold_holdout_macro_f1": 0.8023230231925884,
+  "scaffold_holdout_top3_accuracy": 0.9808743169398907,
+  "scaffold_holdout_oob_score": 0.9631399317406143,
+  "final_oob_score": 0.9557618787547788,
+  "train_rows": 1460,
+  "train_rows_with_anchor_repeats": 1465,
+  "test_rows": 366,
+  "final_train_rows": 1826,
+  "final_train_rows_with_anchor_repeats": 1831,
+  "anchor_repeat": 1,
+  "anchor_results": [
+    {
+      "name": "Safinamide",
+      "expected_target_id": 1,
+      "expected_target": "MAO-B",
+      "predicted_target_id": 1,
+      "predicted_target": "MAO-B",
+      "confidence": 0.948,
+      "matched": true
+    },
+    {
+      "name": "Rasagiline/P2B001",
+      "expected_target_id": 1,
+      "expected_target": "MAO-B",
+      "predicted_target_id": 1,
+      "predicted_target": "MAO-B",
+      "confidence": 0.948,
+      "matched": true
+    },
+    {
+      "name": "Selegiline",
+      "expected_target_id": 1,
+      "expected_target": "MAO-B",
+      "predicted_target_id": 1,
+      "predicted_target": "MAO-B",
+      "confidence": 0.988,
+      "matched": true
+    },
+    {
+      "name": "Rivastigmine",
+      "expected_target_id": 3,
+      "expected_target": "AChE",
+      "predicted_target_id": 3,
+      "predicted_target": "AChE",
+      "confidence": 0.784,
+      "matched": true
+    },
+    {
+      "name": "Sanguinine",
+      "expected_target_id": 3,
+      "expected_target": "AChE",
+      "predicted_target_id": 3,
+      "predicted_target": "AChE",
+      "confidence": 0.796,
+      "matched": true
+    }
+  ],
+  "rare_class_threshold": 25,
+  "rare_classes": {
+    "7": "NLRP3"
+  },
+  "limitations": [
+    "This is a target-label classifier trained on active or selected molecules. It does not estimate potency and does not distinguish active compounds from inactive non-binders.",
+    "Random holdout accuracy can be optimistic for close chemical analogues; the scaffold holdout is the stricter estimate for new scaffolds.",
+    "Random Forest probabilities are tree-vote fractions, not calibrated clinical probabilities. Low-confidence predictions should be treated as exploratory.",
+    "Cross-target ambiguous molecules are dropped, so true polypharmacology is underrepresented.",
+    "No external prospective validation set is available in this repository.",
+    "Rare classes have limited training support (NLRP3=9); predictions for these classes are less reliable.",
+    "Curated benchmark anchors are included in training, so the anchor check is a fit sanity check, not an independent benchmark."
+  ],
+  "scaffold_split_notes": [],
+  "notes": [
+    "dropped cross-target ambiguous molecules: 3"
+  ]
+}
